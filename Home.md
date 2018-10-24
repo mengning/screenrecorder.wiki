@@ -14,3 +14,29 @@ int ffmpeg_parse_options(int argc, char **argv)
   ret = open_files(&octx.groups[GROUP_OUTFILE], "output", open_output_file);
   check_filter_outputs();
 ```
+* /fftools/ffmpeg.c
+```
+/*
+ * The following code is the main loop of the file converter
+ */
+static int transcode(void)
+/*
+ * The following code is the main loop of the file converter
+ */
+static int transcode(void)
+    ret = transcode_init();
+    while (!received_sigterm) {
+        ret = transcode_step();
+static int transcode_init(void)
+/**
+ * Run a single step of transcoding.
+ *
+ * @return  0 for success, <0 for error
+ */
+static int transcode_step(void)
+    ost = choose_output();
+            ret = configure_filtergraph(ost->filter->graph);
+            ret = init_output_stream(ost, error, sizeof(error));
+        if ((ret = transcode_from_filter(ost->filter->graph, &ist)) < 0)
+    ret = process_input(ist->file_index);
+```

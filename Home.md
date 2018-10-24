@@ -40,3 +40,13 @@ static int transcode_step(void)
         if ((ret = transcode_from_filter(ost->filter->graph, &ist)) < 0)
     ret = process_input(ist->file_index);
 ```
+/*
+ * Return
+ * - 0 -- one packet was read and processed
+ * - AVERROR(EAGAIN) -- no packets were available for selected file,
+ *   this function should be called again
+ * - AVERROR_EOF -- this function should not be called again
+ */
+static int process_input(int file_index)
+    ret = get_input_packet(ifile, &pkt);
+ process_input_packet(ist, &pkt, 0);

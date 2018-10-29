@@ -39,7 +39,7 @@ static int transcode_step(void)
             ret = init_output_stream(ost, error, sizeof(error));
         if ((ret = transcode_from_filter(ost->filter->graph, &ist)) < 0)
     ret = process_input(ist->file_index);
-```
+
 /*
  * Return
  * - 0 -- one packet was read and processed
@@ -50,3 +50,4 @@ static int transcode_step(void)
 static int process_input(int file_index)
     ret = get_input_packet(ifile, &pkt);
  process_input_packet(ist, &pkt, 0);
+```

@@ -50,4 +50,7 @@ static int transcode_step(void)
 static int process_input(int file_index)
     ret = get_input_packet(ifile, &pkt);
  process_input_packet(ist, &pkt, 0);
+
+/* pkt = NULL means EOF (needed to flush decoder buffers) */
+static int process_input_packet(InputStream *ist, const AVPacket *pkt, int no_eof)
 ```
